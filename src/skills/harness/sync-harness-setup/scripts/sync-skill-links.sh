@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Usage: scripts/sync-skill-links.sh [--link | --junction | --copy] [--dry-run]
-# Bridge canonical .agents/skills/<n> into .claude/skills/<n> (needed by Claude Code).
+# Usage: bash <skill dir>/scripts/sync-skill-links.sh [--link | --junction | --copy] [--dry-run]
+# Run it in place from the repo; do not copy it into the repo.
+# Bridge canonical .agents/skills/<n> into .claude/skills/<n> (needed by Claude Code)
+# and add each bridged path to the repo-root .gitignore (once).
 # Default (auto): junction on Windows (Git Bash; no admin or Developer Mode needed),
 #                 relative symlink elsewhere.
 # --link:     force symlink. Fails silently on Windows without Developer Mode, so refused there.
@@ -74,6 +76,10 @@ for base in $bases; do
       junction) make_junction "$dst" "${d%/}" ;;   # (link, target)
       copy)     run cp -R "${d%/}" "$dst"; run touch "$dst/$marker" ;;
     esac
+    line="/${base#./}.claude/skills/$n"   # git cannot store junctions: every bridged path is gitignored
+    if ! grep -qxF "$line" .gitignore 2>/dev/null; then
+      if [ "$dry" = 1 ]; then echo "plan: add to .gitignore: $line"; else echo "$line" >> .gitignore; echo "added to .gitignore: $line"; fi
+    fi
   done
   for l in "${base}.claude/skills"/*; do   # prune links/copies whose source skill is gone
     n=$(basename "$l")

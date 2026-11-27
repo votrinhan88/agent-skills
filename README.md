@@ -11,28 +11,19 @@ Skills are in `src/skills/`, grouped by category:
 - **research/**: paper review and summaries (`academic-paper-reviewer`, `summarize-paper`)
 - **writing/**: prose style and checks (`asd-ste100`, `avoid-ai-writing`, `consistency-check`, `explainer-voice`, `strategic-narrative`)
 
-Each skill's `SKILL.md` says what it does and when to use it.
+Each skill is curated to be self-contained.
+`SKILL.md` says what it does and when to use it.
 
-## Using a skill
+## Installing a skill
 
-Copy a skill folder (without its category) into `<your-repo>/.agents/skills/`:
-
-```
-cp -r src/skills/writing/avoid-ai-writing <your-repo>/.agents/skills/
-```
-
-Claude Code reads only `.claude/skills/`. To link skills there, copy `src/skills/harness/sync-harness-setup/scripts/sync-skill-links.sh` into your repo's `scripts/` and run it from the repo root:
+Copy one skill folder, without its category, into the folder your agent reads. Most agents read `.agents/skills/`:
 
 ```
-scripts/sync-skill-links.sh --dry-run   # review the plan
-scripts/sync-skill-links.sh
+cp -r src/skills/writing/<skill-name> <your-repo>/.agents/skills/
 ```
 
-On Windows it makes junctions (no admin needed); elsewhere, symlinks. Use `--copy` if links fail. The script only works inside the git repo. Add the linked paths (`.claude/skills/<name>`, and `.agents/skills/<name>` for junctions) to your `.gitignore`, since git can't store junctions. The check script fails if they aren't ignored.
-
-The folder name must match the skill's `name`. Upstream skills keep their source in `metadata.source`.
-
-Copy one skill at a time. Check its `SKILL.md` for scripts to run.
+If your agent reads another folder, copy there instead. Check its docs.
+Keep the folder name the same as the skill's `name`.
 
 ## Contributing
 

@@ -13,7 +13,7 @@ Skills for other repos. Nothing here runs by itself. This file is for maintainer
 ## Testing a skill
 Test each skill three ways. Each catches what the others miss.
 
-1. **Load (every skill):** make a junction at `.agents/skills/<name>` into `src/` by hand. Run `sync-skill-links.sh` to mirror it into `.claude/skills/<name>`. Gitignore both. Run `/reload-skills`, then check a fresh subagent loads the skill on prompts it wasn't written for. Afterwards, delete the junctions, not the target. Keep the skill in `src/skills/`.
+1. **Load (every skill):** make a junction at `.agents/skills/<name>` into `src/` by hand. Run `sync-skill-links.sh` to mirror it into `.claude/skills/<name>`. The script gitignores the `.claude` link. Gitignore the `.agents` junction by hand. Run `/reload-skills`, then check a fresh subagent loads the skill on prompts it wasn't written for. Afterwards, delete the junctions, not the target. Keep the skill in `src/skills/`.
 2. **Behavior (skills with checkable rules):** use `skill-eval`. Claude Code only, and it costs money, so ask first. Run each case several times.
 3. **Read-through (style and writing skills):** a person reads the output. Graders can't judge tone.
 

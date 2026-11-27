@@ -3,13 +3,16 @@
 Conventions are in `AGENTS.md` at the root.
 
 ## State
-- `main` is 1 commit ahead of `origin/main` (`557acc9`): `cheap-orchestration` skill, with this handoff update. Not pushed.
+- `sync-harness-setup` changes (scripts run in place, auto-gitignore) are ready to commit. Only lightly tested.
 
 ## Decisions
-- `cheap-orchestration` governs subagents only. Provider is chosen by the user at session start and task boundaries. Autocompact is always on.
+- Scripts run from the skill folder, never copied into downstream repos.
+- `cheap-orchestration` governs subagents only. The user picks the provider at session start and task boundaries.
 
 ## Open questions
-- How to load `cheap-orchestration` at session start: `AGENTS.md` line, Claude Code SessionStart hook, or `CLAUDE.md` import.
+- Does `check-agent-harness.sh` fail on bridges that are not gitignored?
+- Is the new `.gitignore` line right for nested bases such as `src/`?
+- How to load `cheap-orchestration` at session start: `AGENTS.md` line, SessionStart hook, or `CLAUDE.md` import.
 
 ## Suggested skills
 - `handoff` to refresh this file.
