@@ -25,6 +25,10 @@ cp -r src/skills/writing/<skill-name> <your-repo>/.agents/skills/
 If your agent reads another folder, copy there instead. Check its docs.
 Keep the folder name the same as the skill's `name`.
 
+## Locally installed
+
+Linked into this repo for testing (gitignored): `handoff`, `skill-eval`, `sync-harness-setup`, `grill-me`.
+
 ## Contributing
 
 Maintainer instructions, including layout, testing and commit conventions, are in [AGENTS.md](AGENTS.md).
